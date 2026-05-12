@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formation Meta Ads — Systemic Ads</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rosewood: #D3AB9E;
+    --blush:    #EAC9C1;
+    --poudre:   #EBD8D0;
+    --neige:    #FFFBFF;
+    --blanc:    #FEFEFF;
+    --grey:     #8C7B77;
+    --noir:     #0A0A0A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--noir);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+  }
+
+  /* Progress bar */
+  #progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: var(--rosewood);
+    transition: width 0.4s ease;
+    z-index: 1000;
+  }
+
+  /* Slideshow */
+  .slideshow {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+  }
+
+  .slide.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  /* Slide body */
+  .slide-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 80px 20px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .slide-body.left {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .slide-body.split {
+    flex-direction: row;
+    gap: 60px;
+    align-items: center;
+    text-align: left;
+  }
+
+  /* Backgrounds */
+  .bg-rosewood { background: var(--rosewood); }
+  .bg-blush    { background: var(--blush); }
+  .bg-poudre   { background: var(--poudre); }
+  .bg-neige    { background: var(--neige); }
+  .bg-noir     { background: var(--noir); }
+
+  /* Footer */
+  .slide-footer {
+    padding: 14px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+  }
+
+  .bg-rosewood .slide-footer,
+  .bg-blush .slide-footer,
+  .bg-poudre .slide-footer {
+    background: rgba(0,0,0,0.08);
+    color: var(--noir);
+  }
+
+  .bg-neige .slide-footer {
+    background: var(--poudre);
+    color: var(--noir);
+  }
+
+  .bg-noir .slide-footer {
+    background: rgba(255,255,255,0.06);
+    color: rgba(255,255,255,0.7);
+  }
+
+  .slide-footer a {
+    color: inherit;
+    text-decoration: none;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+  }
+  .slide-footer a:hover { opacity: 1; text-decoration: underline; }
+
+  /* Typography */
+  .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin-bottom: 16px;
+  }
+
+  .bg-noir .eyebrow { color: var(--rosewood); }
+
+  h1.display {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(48px, 7vw, 96px);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: var(--noir);
+    margin-bottom: 20px;
+  }
+
+  h2.section-title {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(36px, 5vw, 72px);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--noir);
+    margin-bottom: 16px;
+  }
+
+  h3.slide-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(22px, 3vw, 36px);
+    font-weight: 600;
+    color: var(--noir);
+    margin-bottom: 24px;
+    line-height: 1.2;
+  }
+
+  .italic-accent {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.15em;
+  }
+
+  .subtitle {
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(14px, 1.8vw, 20px);
+    font-weight: 300;
+    color: var(--noir);
+    max-width: 640px;
+    line-height: 1.6;
+    opacity: 0.8;
+  }
+
+  .bg-noir h1.display,
+  .bg-noir h2.section-title,
+  .bg-noir h3.slide-title { color: var(--neige); }
+
+  .bg-noir .subtitle { color: rgba(255,255,255,0.7); }
+
+  /* Bullets */
+  .bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    max-width: 700px;
+  }
+
+  .bullets li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: clamp(14px, 1.5vw, 18px);
+    line-height: 1.5;
+    color: var(--noir);
+  }
+
+  .bullets li .dot {
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--rosewood);
+    margin-top: 8px;
+  }
+
+  .bg-noir .bullets li { color: rgba(255,255,255,0.85); }
+
+  /* Cards grid */
+  .cards {
+    display: grid;
+    gap: 16px;
+    width: 100%;
+    max-width: 900px;
+  }
+  .cards.col2 { grid-template-columns: 1fr 1fr; }
+  .cards.col3 { grid-template-columns: 1fr 1fr 1fr; }
+
+  .card {
+    background: var(--neige);
+    border-radius: 12px;
+    padding: 24px 20px;
+    text-align: left;
+  }
+
+  .card .card-num {
+    font-family: 'Anton', sans-serif;
+    font-size: 28px;
+    color: var(--rosewood);
+    margin-bottom: 8px;
+  }
+
+  .card .card-title {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--noir);
+    margin-bottom: 8px;
+  }
+
+  .card .card-body {
+    font-size: 13px;
+    color: var(--grey);
+    line-height: 1.5;
+  }
+
+  /* Steps */
+  .steps {
+    display: flex;
+    gap: 0;
+    align-items: flex-start;
+    width: 100%;
+    max-width: 860px;
+  }
+
+  .step {
+    flex: 1;
+    text-align: center;
+    padding: 0 20px;
+    position: relative;
+  }
+
+  .step:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    right: -10px;
+    top: 24px;
+    font-size: 20px;
+    color: var(--rosewood);
+  }
+
+  .step-num {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--rosewood);
+    color: var(--neige);
+    font-family: 'Anton', sans-serif;
+    font-size: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+  }
+
+  .step-title {
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--noir);
+    margin-bottom: 8px;
+  }
+
+  .step-body {
+    font-size: 13px;
+    color: var(--grey);
+    line-height: 1.5;
+  }
+
+  /* Tag pills */
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .tag {
+    background: rgba(211,171,158,0.25);
+    border: 1px solid var(--rosewood);
+    color: var(--noir);
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  /* Section header specific */
+  .section-num {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(80px, 15vw, 160px);
+    color: rgba(0,0,0,0.06);
+    position: absolute;
+    bottom: 80px;
+    right: 80px;
+    line-height: 1;
+    user-select: none;
+  }
+
+  .bg-noir .section-num { color: rgba(255,255,255,0.04); }
+
+  /* Photo */
+  .photo-wrap {
+    width: 280px;
+    height: 320px;
+    flex-shrink: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .photo-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  /* Highlight box */
+  .highlight-box {
+    background: var(--rosewood);
+    border-radius: 12px;
+    padding: 20px 28px;
+    margin-top: 20px;
+    max-width: 700px;
+    width: 100%;
+  }
+
+  .highlight-box p {
+    font-size: clamp(13px, 1.4vw, 16px);
+    color: var(--neige);
+    line-height: 1.6;
+  }
+
+  /* Placeholder */
+  .placeholder-content {
+    border: 2px dashed var(--rosewood);
+    border-radius: 16px;
+    padding: 48px 60px;
+    text-align: center;
+    max-width: 600px;
+    opacity: 0.6;
+  }
+
+  .placeholder-content p {
+    font-size: 15px;
+    color: var(--grey);
+    margin-top: 8px;
+  }
+
+  /* Navigation */
+  #nav-prev, #nav-next {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    background: rgba(0,0,0,0.15);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    backdrop-filter: blur(4px);
+  }
+
+  #nav-prev { left: 20px; }
+  #nav-next { right: 20px; }
+
+  #nav-prev:hover, #nav-next:hover { background: rgba(0,0,0,0.3); }
+
+  #nav-prev svg, #nav-next svg { width: 20px; height: 20px; stroke: white; fill: none; stroke-width: 2.5; }
+
+  /* Slide counter */
+  #slide-counter {
+    position: fixed;
+    bottom: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    color: rgba(0,0,0,0.35);
+    z-index: 999;
+    letter-spacing: 0.1em;
+    pointer-events: none;
+  }
+
+  /* Wide text */
+  .text-col { flex: 1; }
+
+  /* Divider */
+  .divider {
+    width: 48px;
+    height: 3px;
+    background: var(--rosewood);
+    margin: 16px 0 24px;
+  }
+
+  /* Quote */
+  blockquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(20px, 2.5vw, 32px);
+    line-height: 1.4;
+    color: var(--noir);
+    max-width: 700px;
+    position: relative;
+    padding-left: 24px;
+  }
+
+  blockquote::before {
+    content: '"';
+    font-size: 80px;
+    color: var(--rosewood);
+    position: absolute;
+    left: -20px;
+    top: -20px;
+    font-family: 'Cormorant Garamond', serif;
+    line-height: 1;
+  }
+
+  /* CTA Button */
+  .cta-btn {
+    display: inline-block;
+    background: var(--noir);
+    color: var(--neige);
+    padding: 16px 40px;
+    border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    margin-top: 32px;
+    letter-spacing: 0.02em;
+    transition: opacity 0.2s;
+  }
+  .cta-btn:hover { opacity: 0.8; }
+  .bg-noir .cta-btn {
+    background: var(--rosewood);
+    color: var(--neige);
+  }
+
+  /* ===== PRINT / PDF ===== */
+  @media print {
+    @page {
+      size: 1280px 720px;
+      margin: 0;
+    }
+
+    body {
+      overflow: visible;
+      background: white;
+    }
+
+    #progress-bar,
+    #nav-prev,
+    #nav-next,
+    #slide-counter { display: none !important; }
+
+    .slideshow {
+      width: auto;
+      height: auto;
+      position: static;
+    }
+
+    .slide {
+      position: relative !important;
+      opacity: 1 !important;
+      pointer-events: all !important;
+      width: 1280px;
+      height: 720px;
+      page-break-after: always;
+      break-after: page;
+      overflow: hidden;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+<button id="nav-prev" onclick="changeSlide(-1)" aria-label="Précédent">
+  <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+</button>
+<button id="nav-next" onclick="changeSlide(1)" aria-label="Suivant">
+  <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+</button>
+<div id="slide-counter"></div>
+
+<div class="slideshow">
+
+  <!-- ===================== SLIDE 1 — COVER ===================== -->
+  <div class="slide bg-blush active">
+    <div class="slide-body">
+      <p class="eyebrow">Formation complète</p>
+      <h1 class="display">Meta Ads<br><span class="italic-accent">de A à Z</span></h1>
+      <p class="subtitle">Tout ce que tu dois savoir pour lancer, tester et scaler tes campagnes publicitaires Meta.</p>
+    </div>
+    <div class="slide-footer">
+      <span>Systemic Ads — Caroline Ayello</span>
+      <span>
+        <a href="LIEN_PAGE_DE_VENTE" target="_blank">Page de vente</a>
+        &nbsp;·&nbsp;
+        <a href="https://cal.com/caroline-ayello-bgko1r/audit-pub" target="_blank">Réserver un audit</a>
+      </span>
+    </div>
+  </div>
+
+  <!-- ===================== SLIDE 2 — PRÉSENTATION ===================== -->
+  <div class="slide bg-neige">
+    <div class="slide-body split">
+      <div class="photo-wrap">
+        <img src="https://d1yei2z3i6k35z.cloudfront.net/1149770/68f84f9281ff2_CarolineAyello.png" alt="Caroline Ayello">
+      </div>
+      <div class="text-col">
+        <p class="eyebrow">Qui suis-je ?</p>
+        <h2 class="section-title" style="font-size: clamp(28px,4vw,52px);">Caroline<br>Ayello</h2>
+        <div class="divider"></div>
+        <ul class="bullets">
+          <li><span class="dot"></span><span><strong>Consultante en publicité Meta</strong> spécialisée coachs, mentors &amp; formatrices</span></li>
+          <li><span class="dot"></span><span>Accompagne des business en ligne à <strong>scaler grâce aux ads</strong> sans s'épuiser</span></li>
+          <li><span class="dot"></span><span>Approche : stratégie, créas & data — pas de magie, juste de la méthode</span></li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Meta Ads</span>
+          <span class="tag">Tunnel de vente</span>
+          <span class="tag">Copywriting</span>
+          <span class="tag">Scaling</span>
+        </div>
+        <p style="margin-top:16px; font-size:13px; color:var(--grey);">📸 <a href="https://instagram.com/caroline.systemic.ads" target="_blank" style="color:var(--grey); text-decoration:none; font-weight:500;">@Caroline.systemic.ads</a></p>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Systemic Ads — Caroline Ayello</span>
+      <span>
+        <a href="LIEN_PAGE_DE_VENTE" target="_blank">Page de vente</a>
+        &nbsp;·&nbsp;
+        <a href="https://cal.com/caroline-ayello-bgko1r/audit-pub" target="_blank">Réserver un audit</a>
+      </span>
+    </div>
+  </div>
+
+  <!-- ===================== SECTION 02 — FONDAMENTAUX ===================== -->
+
+  <!-- Slide 3 — Section header -->
+  <div class="slide bg-rosewood">
+    <div class="slide-body" style="position:relative;">
+      <p class="eyebrow" style="color:var(--neige); opacity:0.7;">Module</p>
+      <h2 class="section-title" style="color:var(--neige); font-size: clamp(42px,6vw,88px);">Fondamentaux</h2>
+      <p class="subtitle" style="color:rgba(255,255,255,0.8); max-width:520px;">Tunnel de vente · Angles marketing · Copywriting</p>
+      <div class="section-num" style="color:rgba(255,255,255,0.08);">02</div>
+    </div>
+    <div class="slide-footer" style="background:rgba(0,0,0,0.15); color:rgba(255,255,255,0.7);">
+      <span>Systemic Ads — Caroline Ayello</span>
+      <span>
+        <a href="LIEN_PAGE_DE_VENTE" target="_blank" style="color:rgba(255,255,255,0.7);">Page de vente</a>
+        &nbsp;·&nbsp;
+        <a href="https://cal.com/caroline-ayello-bgko1r/audit-pub" target="_blank" style="color:rgba(255,255,255,0.7);">Réserver un audit</a>
+      </span>
+    </div>
+  </div>
+
+  <!-- Slide 4 — Le tunnel de vente -->
+  <div class="slide bg-poudre">
+    <div class="slide-body left">
+      <p class="eyebrow">Module 02 · Fondamentaux</p>
+      <h3 class="slide-title">Le tunnel de vente en 3 étapes</h3>
+      <div class="divider"></div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <p class="step-title">TOFU<br><span style="font-size:12px;font-weight:400;color:var(--grey);">Top of Funnel</span></p>
+          <p class="step-body">Capter l'attention de personnes qui ne te connaissent pas encore. Objectif : notoriété &amp; trafic froid.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <p class="step-title">MOFU<br><span style="font-size:12px;font-weight:400;color:var(--grey);">Middle of Funnel</span></p>
+          <p class="step-body">Nourrir la relation avec ceux qui t'ont déjà vue. Objectif : engagement &amp; consideration.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <p class="step-title">BOFU<br><span style="font-size:12px;font-weight:400;color:var(--grey);">Bottom of Funnel</span></p>
+          <p class="step-body">Convertir les prospects chauds. Objectif : vente, prise de RDV, inscription.</p>
+        </div>
+      </div>
+      <div style="display:flex; gap:16px; margin-top:24px; max-width:900px; width:100%;">
+        <div class="highlight-box" style="margin-top:0; flex:1;">
+          <p>Chaque étape a ses propres objectifs, ses créas et ses KPIs. On ne parle pas à une audience froide comme à une audience chaude.</p>
+        </div>
+        <div style="flex:0 0 auto; background:var(--neige); border:2px solid var(--rosewood); border-radius:12px; padding:16px 20px; max-width:280px; display:flex; flex-direction:column; justify-content:center;">
+          <p style="font-family:'Anton',sans-serif; font-size:28px; color:var(--rosewood); line-height:1;">5%</p>
+          <p style="font-size:12px; color:var(--noir); line-height:1.4; margin-top:6px;">de ton audience est prête à acheter <em>maintenant</em>. En pub comme ailleurs — il faut nurturer et avoir une vision long terme.</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Systemic Ads — Caroline Ayello</span>
+      <span>
+        <a href="LIEN_PAGE_DE_VENTE" target="_blank">Page de vente</a>
+        &nbsp;·&nbsp;
+        <a href="https://cal.com/caroline-ayello-bgko1r/audit-pub" target="_blank">Réserver un audit</a>
+      </span>
+    </div>
+  </div>
+
+  <!-- Slide 4b — Le tunnel publicitaire -->
+  <div class="slide bg-neige">
+    <div class="slide-body left" style="padding: 44px 72px 16px;">
+      <p class="eyebrow">Module 02 · Fondamentaux</p>
+      <h3 class="slide-title">Un tunnel publicitaire en 3 étapes</h3>
+      <div class="divider"></div>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; width:100%; max-width:940px; margin-bottom:16px;">
+        <div style="background:var(--blush); border-radius:14px; padding:22px 20px; display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div style="background:var(--rosewood); color:var(--neige); font-family:'Anton',sans-serif; font-size:18px; width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0;">1</div>
+            <p style="font-weight:700; font-size:14px; color:var(--noir); text-transform:uppercase; letter-spacing:0.05em;">La Publicité</p>
+          </div>
+          <p style="font-size:12px; color:var(--noir); line-height:1.55; opacity:0.85;">Performance mesurée en <strong>taux de clic</strong>. Le message doit parler à ton client idéal, correspondre à ta page et être aligné avec ta promesse.</p>
+        </div>
+        <div style="background:var(--poudre); border-radius:14px; padding:22px 20px; display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div style="background:var(--rosewood); color:var(--neige); font-family:'Anton',sans-serif; font-size:18px; width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0;">2</div>
+            <p style="font-weight:700; font-size:14px; color:var(--noir); text-transform:uppercase; letter-spacing:0.05em;">Le Tunnel</p>
+          </div>
+          <p style="font-size:12px; color:var(--noir); line-height:1.55; opacity:0.85;">Performance mesurée en <strong>taux de conversion</strong>. Il doit rassurer un prospect qui ne te connaît pas et lui donner envie de passer à l'action.</p>
+        </div>
+        <div style="background:var(--blush); border-radius:14px; padding:22px 20px; display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div style="background:var(--rosewood); color:var(--neige); font-family:'Anton',sans-serif; font-size:18px; width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0;">3</div>
+            <p style="font-weight:700; font-size:14px; color:var(--noir); text-transform:uppercase; letter-spacing:0.05em;">Accueil &amp; Qualification</p>
+          </div>
+          <p style="font-size:12px; color:var(--noir); line-height:1.55; opacity:0.85;">Mon rôle : aller chercher des inscrits. La suite — accueil, nurturing, vente — est de ton ressort. Ne fais pas fuir en vendant trop vite.</p>
+        </div>
+      </div>
+      <div class="highlight-box" style="margin-top:0; max-width:940px;">
+        <p>Aligne ton message, ton tunnel et ton offre — pour vendre, pas juste faire joli.</p>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Systemic Ads — Caroline Ayello</span>
+      <span>
+        <a href="LIEN_PAGE_DE_VENTE" target="_blank">Page de vente</a>
+        &nbsp;·&nbsp;
+        <a href="https://cal.com/caroline-ayello-bgko1r/audit-pub" target="_blank">Réserver un audit</a>
+      </span>
+    </div>
+  </div>
+
+  <!-- Slide 4c — Notion 2 : expérience client -->
+  <div class="slide bg-blush">
+    <div class="slide-body left">
+      <p class="eyebrow">Module 02 · Fondamentaux</p>
+      <h3 class="slide-title">Toujours penser expérience client</h3>
+      <div class="divider"></div>
+      <p style="font-size:clamp(13px,1.3vw,15px); color:var(--noir); opacity:0.8; margin-bottom:18px; max-width:760px; font-style:italic;">Une des erreurs les plus communes : on cherche trop à vendre, sans comprendre le parcours de son prospect. Voici les questions à se poser à chaque étape du tunnel :</p>
+      <ul class="bullets" style="max-width:820px;">
+        <li><span class="dot"></span><span>Comment va-t-il se sentir à chacune des étapes ? Quelles émotions veux-tu qu'il ressente ?</span></li>
+        <li><span class="dot"></span><span>Sur la pub : qu'est-ce qui va faire cliquer ? Sur la landing : qu'est-ce qui l'incite à passer à l'action ?</span></li>
+        <li><span class="dot"></span><span>Une fois inscrit : comment est-il introduit à la phase suivante ? C'est suffisamment clair ?</span></li>
+        <li><span class="dot"></span><span>Le produit gratuit va-t-il vraiment l'aider et provoquer un déclic ? Est-il facile à utiliser et révélateur de ton expertise ?</span></li>
+        <li><span class="dot"></span><span>Chaque action était-elle au bon moment ?</span></li>
+      </ul>
+      <div style="background:rgba(0,0,0,0.07); border-radius:10px; padding:12px 18px; margin-top:16px; max-width:760px;">
+        <p style="font-size:13px; color:var(--noir);">⚠️ Conserve une <strong>cohérence graphique</strong> à chaque étape — même typo, même charte, même taille — sur la pub, la landing et ta communication organique.</p>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Systemic Ads — Caroline Ayello</span>
+      <span>
+        <a href="LIEN_PAGE_DE_VENTE" target="_blank">Page de vente</a>
+        &nbsp;·&nbsp;
+        <a href="https://cal.com/caroline-ayello-bgko1r/audit-pub" target="_blank">Réserver un audit</a>
+      </span>
+    </div>
+  </div>
+
+  <!-- Slide 5 — Angles marketing -->
+  <div class="slide bg-neige">
+    <div class="slide-body left">
+      <p class="eyebrow">Module 02 · Fondamentaux</p>
+      <h3 class="slide-title">Pas d'angle marketing = pas de pub qui convertit</h3>
+      <div class="divider"></div>
+      <p style="font-size:clamp(12px,1.2vw,14px); color:var(--grey); margin-bottom:16px; font-style:italic;">Rappel : un angle marketing est la manière dont tu vas adresser ton message et ton offre à ton prospect.</p>
+      <div style="display:flex; gap:20px; width:100%; max-width:860px; align-items:flex-start;">
+        <div style="flex:1;">
+          <p style="font-weight:600; font-size:14px; margin-bottom:10px; color:var(--noir);">Un bon angle :</p>
+          <ul class="bullets">
+            <li><span class="dot"></span><span>Parle d'<strong>un seul problème</strong></span></li>
+            <li><span class="dot"></span><span>Pour <strong>une seule personne</strong></span></li>
+            <li><span class="dot"></span><span>Avec <strong>une seule promesse claire</strong></span></li>
+          </ul>
+          <div style="margin-top:14px; padding:12px 16px; background:var(--poudre); border-radius:10px;">
+            <p style="font-size:13px; color:var(--noir); line-height:1.5;">Il existe même des sous-angles. En infoprenariat, un angle juste est un angle <strong>aligné avec ton pourquoi</strong>.<br><br>Si tu cherches à parler à tout le monde… ça ne convertit pas, voire très peu.</p>
+          </div>
+        </div>
+        <div style="flex:1;">
+          <p style="font-weight:600; font-size:14px; margin-bottom:10px; color:var(--noir);">Les grandes familles d'angles :</p>
+          <div class="cards col2" style="max-width:100%; gap:10px;">
+            <div class="card" style="padding:16px;">
+              <p class="card-title">La douleur</p>
+              <p class="card-body">Le problème concret que vit ta cible — ce qui lui coûte du temps, de l'argent ou de l'énergie.</p>
+            </div>
+            <div class="card" style="padding:16px;">
+              <p class="card-title">Le désir</p>
+              <p class="card-body">La projection dans le résultat rêvé. Le "après" que tu lui permets d'atteindre.</p>
+            </div>
+            <div class="card" style="padding:16px;">
+              <p class="card-title">La curiosité</p>
+              <p class="card-body">Une accroche mystère qui éveille l'intérêt sans tout dévoiler.</p>
+            </div>
+            <div class="card" style="padding:16px;">
+              <p class="card-title">La preuve sociale</p>
+              <p class="card-body">Résultats clients, témoignages, chiffres. Ce que d'autres ont accompli.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Systemic Ads — Caroline Ayello</span>
+      <span>
+        <a href="LIEN_PAGE_DE_VENTE" target="_blank">Page de vente</a>
+        &nbsp;·&nbsp;
+        <a href="https://cal.com/caroline-ayello-bgko1r/audit-pub" target="_blank">Réserver un audit</a>
+      </span>
+    </div>
+  </div>
+
+  <!-- Slide 6 — Copywriting -->
+  <div class="slide bg-blush">
+    <div class="slide-body left">
+      <p class="eyebrow">Module 02 · Fondamentaux</p>
+      <h3 class="slide-title">L'aspect le plus négligé : le copywriting</h3>
+      <div class="divider"></div>
+      <p style="font-size:clamp(15px,1.6vw,20px); color:var(--noir); margin-bottom:8px; max-width:800px; line-height:1.55; font-weight:500;">Le poids des mots est d'une importance capitale. Le copywriting s'intègre partout — dans la pub, le tunnel de vente, la description, les emails. <strong>Tout est important.</strong></p>
+      <p style="font-size:clamp(13px,1.3vw,16px); color:var(--noir); opacity:0.75; margin-bottom:24px; max-width:780px; line-height:1.5; font-style:italic;">Une fois tes angles définis — surtout en phase d'optimisation — ajuste les mots. Parle à ton <em>nouveau toi</em> : la version de ton client qui a déjà réussi.</p>
+      <p style="font-size:11px; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; color:var(--grey); margin-bottom:10px;">Questions à se poser</p>
+      <ul style="list-style:none; display:flex; flex-direction:column; gap:7px; max-width:800px;">
+        <li style="font-size:12px; color:var(--noir); opacity:0.7; line-height:1.4; padding-left:14px; border-left:2px solid var(--rosewood);">Quelle(s) émotion(s) veux-tu véhiculer ? Définis-les avant d'écrire le moindre mot.</li>
+        <li style="font-size:12px; color:var(--noir); opacity:0.7; line-height:1.4; padding-left:14px; border-left:2px solid var(--rosewood);">Quels sont les mots-clés que ton client idéal utilise pour parler de son problème ?</li>
+        <li style="font-size:12px; color:var(--noir); opacity:0.7; line-height:1.4; padding-left:14px; border-left:2px solid var(--rosewood);">Ta promesse correspond-elle à 100% à ta promesse de transformation ? Cohérence = confiance.</li>
+        <li style="font-size:12px; color:var(--noir); opacity:0.7; line-height:1.4; padding-left:14px; border-left:2px solid var(--rosewood);">Quel ton vas-tu utiliser pour interpeller la cible que tu veux attirer ?</li>
+        <li style="font-size:12px; color:var(--noir); opacity:0.7; line-height:1.4; padding-left:14px; border-left:2px solid var(--rosewood);">Ton écosystème actuel mérite-t-il d'être réajusté ?</li>
+      </ul>
+    </div>
+    <div class="slide-footer">
+      <span>Systemic Ads — Caroline Ayello</span>
+      <span>
+        <a href="LIEN_PAGE_DE_VENTE" target="_blank">Page de vente</a>
+        &nbsp;·&nbsp;
+        <a href="https://cal.com/caroline-ayello-bgko1r/audit-pub" target="_blank">Réserver un audit</a>
+      </span>
+    </div>
+  </div>
+
+  <!-- Slide 7 — Indicateurs de performances clés -->
+  <div class="slide bg-poudre">
+    <div class="slide-body left">
+      <p class="eyebrow">Module 02 · Fondamentaux</p>
+      <h3 class="slide-title">Les indicateurs de performances clés</h3>
+      <div class="divider"></div>
+      <div class="cards col2" style="max-width:900px; gap:12px;">
+        <div class="card" style="padding:16px 18px;">
+          <div class="card-num" style="font-size:16px;font-family:'DM Sans',sans-serif;font-weight:700;">CPM</div>
+          <p class="card-title">Coût pour 1 000 impressions</p>
+          <p class="card-body">Mesure le coût d'achat de l'audience. <strong style="color:var(--noir);">En dessous de 10€ = OK.</strong> Au-dessus = cher. Un CPM élevé = audience compétitive ou créa peu engageante.</p>
+        </div>
+        <div class="card" style="padding:16px 18px;">
+          <div class="card-num" style="font-size:16px;font-family:'DM Sans',sans-serif;font-weight:700;">CTR</div>
+          <p class="card-title">Taux de clic</p>
+          <p class="card-body">% de personnes qui cliquent après avoir vu ta pub. <strong style="color:var(--noir);">Minimum 1,5% — idéalement 2 à 3%.</strong> Indicateur de la pertinence de ta créa &amp; ton accroche.</p>
+        </div>
+        <div class="card" style="padding:16px 18px;">
+          <div class="card-num" style="font-size:16px;font-family:'DM Sans',sans-serif;font-weight:700;">Taux de conversion</div>
+          <p class="card-title">Sur la page de capture</p>
+          <p class="card-body"><strong style="color:var(--noir);">B2C : 30% attendu — B2B : 20% OK.</strong> Vise toujours l'optimisation à 40%, c'est possible. Le tout est de jouer sur l'ensemble des indicateurs.</p>
+        </div>
+        <div class="card" style="padding:16px 18px;">
+          <div class="card-num" style="font-size:16px;font-family:'DM Sans',sans-serif;font-weight:700;">Coût par prospect</div>
+          <p class="card-title">CPL — coût par lead</p>
+          <p class="card-body">Sous 500€ de budget pub : <strong style="color:var(--noir);">en dessous de 5€ — idéalement 3 à 4€.</strong> Sur leadmagnet : <strong style="color:var(--noir);">1 à 3€.</strong> Équilibre l'ensemble des KPIs pour optimiser ce chiffre.</p>
+        </div>
+        <div class="card" style="padding:16px 18px; grid-column: span 2;">
+          <div class="card-num" style="font-size:16px;font-family:'DM Sans',sans-serif;font-weight:700;">ROAS</div>
+          <p class="card-title">Retour sur dépense publicitaire</p>
+          <p class="card-body">Revenus générés ÷ budget dépensé. Le KPI de rentabilité. À lire en lien avec tous les autres indicateurs — aucun KPI ne se lit seul.</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Systemic Ads — Caroline Ayello</span>
+      <span>
+        <a href="LIEN_PAGE_DE_VENTE" target="_blank">Page de vente</a>
+        &nbsp;·&nbsp;
+        <a href="https://cal.com/caroline-ayello-bgko1r/audit-pub" target="_blank">Réserver un audit</a>
+      </span>
+    </div>
+  </div>
+
+  <!-- Slide 7b — Indicateurs de performances secondaires -->
+  <div class="slide bg-neige">
+    <div class="slide-body left">
+      <p class="eyebrow">Module 02 · Fondamentaux</p>
+      <h3 class="slide-title">Les indicateurs de performances secondaires <span style="font-size:0.7em; font-weight:400; color:var(--grey);">(hors pub)</span></h3>
+      <div class="divider"></div>
+      <p style="font-size:clamp(12px,1.2vw,14px); color:var(--grey); margin-bottom:16px; font-style:italic; max-width:760px;">Ces indicateurs permettent d'évaluer l'efficacité de l'ensemble du parcours, au-delà de la publicité elle-même.</p>
+      <div class="cards col3" style="max-width:900px; gap:12px;">
+        <div class="card" style="padding:16px;">
+          <p class="card-title" style="font-size:14px;">Coût par participant</p>
+          <p class="card-body">Budget dépensé ÷ nombre de participants à ton événement (masterclass, webinaire…).</p>
+        </div>
+        <div class="card" style="padding:16px;">
+          <p class="card-title" style="font-size:14px;">Coût par appel</p>
+          <p class="card-body">Budget dépensé ÷ nombre d'appels de découverte ou de vente générés.</p>
+        </div>
+        <div class="card" style="padding:16px;">
+          <p class="card-title" style="font-size:14px;">Coût par appel qualifié</p>
+          <p class="card-body">Budget ÷ appels avec des prospects réellement qualifiés pour ton offre.</p>
+        </div>
+        <div class="card" style="padding:16px;">
+          <p class="card-title" style="font-size:14px;">Coût par vente</p>
+          <p class="card-body">Budget dépensé ÷ nombre de ventes conclues. Indicateur ultime de rentabilité réelle.</p>
+        </div>
+        <div class="card" style="padding:16px;">
+          <p class="card-title" style="font-size:14px;">Coût par follower</p>
+          <p class="card-body">Budget ÷ nouveaux abonnés générés via les campagnes. Utile pour mesurer la croissance de communauté.</p>
+        </div>
+        <div class="card" style="padding:16px;">
+          <p class="card-title" style="font-size:14px;">Coût par visite</p>
+          <p class="card-body">Budget ÷ visites sur ton site ou ta landing. À croiser avec le taux de conversion de la page.</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Systemic Ads — Caroline Ayello</span>
+      <span>
+        <a href="LIEN_PAGE_DE_VENTE" target="_blank">Page de vente</a>
+        &nbsp;·&nbsp;
+        <a href="https://cal.com/caroline-ayello-bgko1r/audit-pub" target="_blank">Réserver un audit</a>
+      </span>
+    </div>
+  </div>
+
+  <!-- ===================== SECTION 03 — CRÉAS & TUNNEL ===================== -->
+
+  <!-- Slide 8 — Section header -->
+  <div class="slide bg-noir">
+    <div class="slide-body" style="position:relative;">
+      <p class="eyebrow">Module</p>
+      <h2 class="section-title" style="font-size: clamp(36px,5.5vw,80px);">Création de visuels<br>&amp; tunnel de vente</h2>
+      <div class="section-num">03</div>
+    </div>
+    <div class="slide-footer" style="background:rgba(255,255,255,0.06); color:rgba(255,255,255,0.7);">
+      <span>Systemic Ads — Caroline Ayello</span>
+      <span>
+        <a href="LIEN_PAGE_DE_VENTE" target="_blank" style="color:rgba(255,255,255,0.7);">Page de vente</a>
+        &nbsp;·&nbsp;
+        <a href="https://cal.com/caroline-ayello-bgko1r/audit-pub" target="_blank" style="color:rgba(255,255,255,0.7);">Réserver un audit</a>
+      </span>
+    </div>
+  </div>
+
+  <!-- Slide 9 — Composition d'une bonne créa -->
+  <div class="slide bg-neige">
+    <div class="slide-body left">
+      <p class="eyebrow">Module 03 · Créas &amp; Tunnel</p>
+      <h3 class="slide-title">Qu'est-ce qu'une bonne créa pub ?</h3>
+      <div class="divider"></div>
+      <ul class="bullets" style="max-width:720px;">
+        <li><span class="dot"></span><span><strong>Elle stoppe le scroll en moins de 2 secondes</strong> — image forte, mouvement, ou texte accrocheur dès le premier plan</span></li>
+        <li><span class="dot"></span><span><strong>Elle communique un message clair</strong> — une créa = un message = un public. Pas de surcharge d'infos.</span></li>
+        <li><span class="dot"></span><span><strong>Elle est congruente avec ta page de destination</strong> — ce que la pub promet, la page doit le tenir</span></li>
+        <li><span class="dot"></span><span><strong>Elle est authentique à ta marque</strong> — cohérence visuelle et tonale avec ton univers</span></li>
+        <li><span class="dot"></span><span><strong>Elle déclenche une émotion ou une action</strong> — curiosité, désir, identification, urgence</span></li>
+      </ul>
+    </div>
+    <div class="slide-footer">
+      <span>Systemic Ads — Caroline Ayello</span>
+      <span>
+        <a href="LIEN_PAGE_DE_VENTE" target="_blank">Page de vente</a>
+        &nbsp;·&nbsp;
+        <a href="https://cal.com/caroline-ayello-bgko1r/audit-pub" target="_blank">Réserver un audit</a>
+      </span>
+    </div>
+  </div>
+
+  <!-- Slide 10 — Formats -->
+  <div class="slide bg-poudre">
+    <div class="slide-body left">
+      <p class="eyebrow">Module 03 · Créas &amp; Tunnel</p>
+      <h3 class="slide-title">Les formats à maîtriser</h3>
+      <div class="divider"></div>
+      <div class="cards col3" style="max-width:900px;">
+        <div class="card">
+          <p class="card-title" style="font-size:16px; margin-bottom:12px;">📱 Vidéo verticale</p>
+          <p class="card-body">Format le plus performant. 9:16 pour Stories &amp; Reels. Les 3 premières secondes sont décisives.</p>
+        </div>
+        <div class="card">
+          <p class="card-title" style="font-size:16px; margin-bottom:12px;">🖼️ Image statique</p>
+          <p class="card-body">Rapide à produire, souvent sous-estimé. Un visuel fort + texte percutant peut surperformer une vidéo.</p>
+        </div>
+        <div class="card">
+          <p class="card-title" style="font-size:16px; margin-bottom:12px;">🎞️ Carrousel</p>
+          <p class="card-body">Idéal pour raconter une histoire ou présenter plusieurs bénéfices. Bon pour l'engagement et le MOFU.</p>
+        </div>
+      </div>
+      <div class="highlight-box" style="margin-top:20px;">
+        <p>Règle d'or : teste les 3 formats pour chaque message clé. Les résultats te surprendront souvent.</p>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Systemic Ads — Caroline Ayello</span>
+      <span>
+        <a href="LIEN_PAGE_DE_VENTE" target="_blank">Page de vente</a>
+        &nbsp;·&nbsp;
+        <a href="https://cal.com/caroline-ayello-bgko1r/audit-pub" target="_blank">Réserver un audit</a>
+      </span>
+    </div>
+  </div>
+
+  <!-- Slide 11 — Angles visuels -->
+  <div class="slide bg-blush">
+    <div class="slide-body left">
+      <p class="eyebrow">Module 03 · Créas &amp; Tunnel</p>
+      <h3 class="slide-title">Les angles créatifs qui convertissent</h3>
+      <div class="divider"></div>
+      <ul class="bullets" style="max-width:720px;">
+        <li><span class="dot"></span><span><strong>UGC-style</strong> — vidéo "naturelle", pas trop produite, qui imite le contenu organique. Haute confiance &amp; crédibilité.</span></li>
+        <li><span class="dot"></span><span><strong>Avant / Après</strong> — transformation visuelle ou chiffres. Avant la douleur, après le résultat.</span></li>
+        <li><span class="dot"></span><span><strong>Témoignage client</strong> — la voix de tes clients est plus convaincante que la tienne. Authentique et puissant.</span></li>
+        <li><span class="dot"></span><span><strong>Question directe</strong> — interpeller ta cible avec une question qui touche son problème précis.</span></li>
+        <li><span class="dot"></span><span><strong>Educatif / Valeur</strong> — donner une vraie astuce ou info utile pour créer de la confiance avant de vendre.</span></li>
+      </ul>
+    </div>
+    <div class="slide-footer">
+      <span>Systemic Ads — Caroline Ayello</span>
+      <span>
+        <a href="LIEN_PAGE_DE_VENTE" target="_blank">Page de vente</a>
+        &nbsp;·&nbsp;
+        <a href="https://cal.com/caroline-ayello-bgko1r/audit-pub" target="_blank">Réserver un audit</a>
+      </span>
+    </div>
+  </div>
+
+  <!-- Slide 12 — Règles Meta -->
+  <div class="slide bg-neige">
+    <div class="slide-body left">
+      <p class="eyebrow">Module 03 · Créas &amp; Tunnel</p>
+      <h3 class="slide-title">Les règles publicitaires Meta à respecter</h3>
+      <div class="divider"></div>
+      <ul class="bullets" style="max-width:720px;">
+        <li><span class="dot"></span><span><strong>Pas de "before/after" explicite</strong> sur des transformations corporelles — Meta le refuse systématiquement</span></li>
+        <li><span class="dot"></span><span><strong>Pas de promesses garanties</strong> — éviter "tu vas gagner X€ en Y jours" sans nuance</span></li>
+        <li><span class="dot"></span><span><strong>Pas de contenu trompeur</strong> — ce que tu montres dans la pub doit correspondre à ce que la page propose</span></li>
+        <li><span class="dot"></span><span><strong>Attention aux cibles sensibles</strong> — données financières, santé, politique : soumis à des restrictions supplémentaires</span></li>
+        <li><span class="dot"></span><span><strong>Texte sur image limité</strong> — les visuels avec trop de texte réduisent la distribution. Viser &lt;20% de la surface</span></li>
+      </ul>
+    </div>
+    <div class="slide-footer">
+      <span>Systemic Ads — Caroline Ayello</span>
+      <span>
+        <a href="LIEN_PAGE_DE_VENTE" target="_blank">Page de vente</a>
+        &nbsp;·&nbsp;
+        <a href="https://cal.com/caroline-ayello-bgko1r/audit-pub" target="_blank">Réserver un audit</a>
+      </span>
+    </div>
+  </div>
+
+  <!-- Slide 13 — Andromeda update -->
+  <div class="slide bg-poudre">
+    <div class="slide-body left">
+      <p class="eyebrow">Module 03 · Créas &amp; Tunnel</p>
+      <h3 class="slide-title">La mise à jour Andromeda — ce qui change</h3>
+      <div class="divider"></div>
+      <ul class="bullets" style="max-width:720px;">
+        <li><span class="dot"></span><span><strong>Andromeda = nouveau moteur d'IA de Meta</strong> pour la diffusion des publicités. Rend le ciblage manuel moins pertinent.</span></li>
+        <li><span class="dot"></span><span><strong>Meta décide de plus en plus qui voit ta pub</strong> — en analysant le comportement réel des utilisateurs et tes signaux de conversion</span></li>
+        <li><span class="dot"></span><span><strong>La créa devient le vrai ciblage</strong> — une pub bien construite attire naturellement les bonnes personnes, peu importe les paramètres</span></li>
+        <li><span class="dot"></span><span><strong>Pixel et événements de conversion = essentiels</strong> — sans données de qualité, l'algo ne peut pas optimiser correctement</span></li>
+        <li><span class="dot"></span><span><strong>Advantage+ et audiences larges</strong> — Meta recommande de laisser l'algo travailler sur des audiences plus larges et moins restreintes</span></li>
+      </ul>
+    </div>
+    <div class="slide-footer">
+      <span>Systemic Ads — Caroline Ayello</span>
+      <span>
+        <a href="LIEN_PAGE_DE_VENTE" target="_blank">Page de vente</a>
+        &nbsp;·&nbsp;
+        <a href="https://cal.com/caroline-ayello-bgko1r/audit-pub" target="_blank">Réserver un audit</a>
+      </span>
+    </div>
+  </div>
+
+  <!-- ===================== SECTION 04 — BUSINESS MANAGER [PLACEHOLDER] ===================== -->
+
+  <!-- Slide 14 — Placeholder Section 04 -->
+  <div class="slide bg-blush">
+    <div class="slide-body" style="position:relative;">
+      <p class="eyebrow">Module</p>
+      <h2 class="section-title" style="font-size: clamp(36px,5.5vw,80px);">Business Manager<br><span class="italic-accent">Types de campagnes,<br>ciblages &amp; stratégies</span></h2>
+      <div class="placeholder-content" style="margin-top:24px;">
+        <p>Contenu à venir — Section 04</p>
+      </div>
+      <div class="section-num">04</div>
+    </div>
+    <div class="slide-footer">
+      <span>Systemic Ads — Caroline Ayello</span>
+      <span>
+        <a href="LIEN_PAGE_DE_VENTE" target="_blank">Page de vente</a>
+        &nbsp;·&nbsp;
+        <a href="https://cal.com/caroline-ayello-bgko1r/audit-pub" target="_blank">Réserver un audit</a>
+      </span>
+    </div>
+  </div>
+
+  <!-- ===================== SECTION 05 — TESTING & MINDSET ===================== -->
+
+  <!-- Slide 15 — Section header -->
+  <div class="slide bg-rosewood">
+    <div class="slide-body" style="position:relative;">
+      <p class="eyebrow" style="color:var(--neige); opacity:0.7;">Module</p>
+      <h2 class="section-title" style="color:var(--neige); font-size: clamp(42px,6vw,88px);">Testing<br>&amp; Mindset pub</h2>
+      <div class="section-num" style="color:rgba(255,255,255,0.08);">05</div>
+    </div>
+    <div class="slide-footer" style="background:rgba(0,0,0,0.15); color:rgba(255,255,255,0.7);">
+      <span>Systemic Ads — Caroline Ayello</span>
+      <span>
+        <a href="LIEN_PAGE_DE_VENTE" target="_blank" style="color:rgba(255,255,255,0.7);">Page de vente</a>
+        &nbsp;·&nbsp;
+        <a href="https://cal.com/caroline-ayello-bgko1r/audit-pub" target="_blank" style="color:rgba(255,255,255,0.7);">Réserver un audit</a>
+      </span>
+    </div>
+  </div>
+
+  <!-- Slide 16 — La phase de testing -->
+  <div class="slide bg-neige">
+    <div class="slide-body left">
+      <p class="eyebrow">Module 05 · Testing &amp; Mindset</p>
+      <h3 class="slide-title">La phase de testing — comment ça marche</h3>
+      <div class="divider"></div>
+      <ul class="bullets" style="max-width:720px;">
+        <li><span class="dot"></span><span><strong>La phase de testing est non-négociable</strong> — tu ne sais jamais à l'avance quelle créa va performer. Les données décident.</span></li>
+        <li><span class="dot"></span><span><strong>Tester une variable à la fois</strong> — accroche, visuel, texte, CTA. Ne change pas tout en même temps ou tu ne sauras pas quoi a fonctionné.</span></li>
+        <li><span class="dot"></span><span><strong>Budget de test minimum</strong> — prévoir au moins 2× à 3× ton coût de conversion cible par variante testée</span></li>
+        <li><span class="dot"></span><span><strong>Durée de test</strong> — laisser tourner minimum 5 à 7 jours. L'algo a besoin de temps pour sortir de la phase d'apprentissage.</span></li>
+        <li><span class="dot"></span><span><strong>Couper ou scaler selon les données</strong> — un CTR &lt;1% ou un CPC trop élevé = créa à couper. Un ROAS positif = augmenter le budget progressivement.</span></li>
+      </ul>
+    </div>
+    <div class="slide-footer">
+      <span>Systemic Ads — Caroline Ayello</span>
+      <span>
+        <a href="LIEN_PAGE_DE_VENTE" target="_blank">Page de vente</a>
+        &nbsp;·&nbsp;
+        <a href="https://cal.com/caroline-ayello-bgko1r/audit-pub" target="_blank">Réserver un audit</a>
+      </span>
+    </div>
+  </div>
+
+  <!-- Slide 17 — Structure de test -->
+  <div class="slide bg-poudre">
+    <div class="slide-body left">
+      <p class="eyebrow">Module 05 · Testing &amp; Mindset</p>
+      <h3 class="slide-title">Structurer une campagne de test</h3>
+      <div class="divider"></div>
+      <div class="cards col2" style="max-width:820px;">
+        <div class="card">
+          <div class="card-num">01</div>
+          <p class="card-title">Campagne — objectif</p>
+          <p class="card-body">Choisir le bon objectif Meta selon l'étape du tunnel : trafic, leads, conversions, ou vues de vidéo.</p>
+        </div>
+        <div class="card">
+          <div class="card-num">02</div>
+          <p class="card-title">Ensemble de pubs — audience</p>
+          <p class="card-body">Définir l'audience et le budget. En test : audiences séparées par ensemble de pubs pour comparer les résultats.</p>
+        </div>
+        <div class="card">
+          <div class="card-num">03</div>
+          <p class="card-title">Pubs — créas à tester</p>
+          <p class="card-body">3 à 5 variantes maximum par ensemble. Changer un seul élément entre chaque variante.</p>
+        </div>
+        <div class="card">
+          <div class="card-num">04</div>
+          <p class="card-title">Analyse &amp; décision</p>
+          <p class="card-body">Après 7 jours : identifier le winner, couper les perdants, dupliquer et scaler le winner.</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Systemic Ads — Caroline Ayello</span>
+      <span>
+        <a href="LIEN_PAGE_DE_VENTE" target="_blank">Page de vente</a>
+        &nbsp;·&nbsp;
+        <a href="https://cal.com/caroline-ayello-bgko1r/audit-pub" target="_blank">Réserver un audit</a>
+      </span>
+    </div>
+  </div>
+
+  <!-- Slide 18 — Mindset pub -->
+  <div class="slide bg-blush">
+    <div class="slide-body">
+      <p class="eyebrow">Module 05 · Testing &amp; Mindset</p>
+      <blockquote style="max-width:700px; text-align:left;">
+        Une pub qui ne performe pas n'est pas un échec. C'est une information. Chaque test t'apprend ce que ton marché veut vraiment.
+      </blockquote>
+      <div style="margin-top:40px; width:100%; max-width:700px;">
+        <ul class="bullets">
+          <li><span class="dot"></span><span>Ne pas couper trop tôt — l'algo a besoin d'au moins 5 jours pour optimiser</span></li>
+          <li><span class="dot"></span><span>Ne pas scaler trop vite — augmenter le budget progressivement (+20% max tous les 3 jours)</span></li>
+          <li><span class="dot"></span><span>Ne pas se fier à son intuition — seules les données décident. Ce qui te plaît n'est pas forcément ce qui convertit.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Systemic Ads — Caroline Ayello</span>
+      <span>
+        <a href="LIEN_PAGE_DE_VENTE" target="_blank">Page de vente</a>
+        &nbsp;·&nbsp;
+        <a href="https://cal.com/caroline-ayello-bgko1r/audit-pub" target="_blank">Réserver un audit</a>
+      </span>
+    </div>
+  </div>
+
+  <!-- Slide 19 — Quand scaler -->
+  <div class="slide bg-neige">
+    <div class="slide-body left">
+      <p class="eyebrow">Module 05 · Testing &amp; Mindset</p>
+      <h3 class="slide-title">Quand et comment scaler ?</h3>
+      <div class="divider"></div>
+      <ul class="bullets" style="max-width:720px;">
+        <li><span class="dot"></span><span><strong>Condition 1 — ROAS positif stable</strong> sur au moins 7 jours consécutifs avant d'augmenter le budget</span></li>
+        <li><span class="dot"></span><span><strong>Condition 2 — Sortie de la phase d'apprentissage</strong> — l'ensemble de pubs ne doit plus afficher "Apprentissage" dans le statut</span></li>
+        <li><span class="dot"></span><span><strong>Méthode horizontal</strong> — dupliquer l'ensemble de pubs gagnant avec un nouveau budget plutôt que modifier l'original</span></li>
+        <li><span class="dot"></span><span><strong>Méthode vertical</strong> — augmenter le budget de l'ensemble existant de 20% max à la fois</span></li>
+        <li><span class="dot"></span><span><strong>Surveiller la saturation</strong> — si la fréquence dépasse 3-4 sur une audience froide, élargir ou créer de nouvelles créas</span></li>
+      </ul>
+    </div>
+    <div class="slide-footer">
+      <span>Systemic Ads — Caroline Ayello</span>
+      <span>
+        <a href="LIEN_PAGE_DE_VENTE" target="_blank">Page de vente</a>
+        &nbsp;·&nbsp;
+        <a href="https://cal.com/caroline-ayello-bgko1r/audit-pub" target="_blank">Réserver un audit</a>
+      </span>
+    </div>
+  </div>
+
+  <!-- ===================== SECTION 06 — MISE EN LIGNE [PLACEHOLDER] ===================== -->
+
+  <!-- Slide 20 — Placeholder -->
+  <div class="slide bg-poudre">
+    <div class="slide-body" style="position:relative;">
+      <p class="eyebrow">Module</p>
+      <h2 class="section-title" style="font-size: clamp(36px,5.5vw,80px);">Mise en ligne<br><span class="italic-accent">Campagne Masterclass</span></h2>
+      <div class="placeholder-content" style="margin-top:24px;">
+        <p>Contenu à venir — Section 06</p>
+      </div>
+      <div class="section-num">06</div>
+    </div>
+    <div class="slide-footer">
+      <span>Systemic Ads — Caroline Ayello</span>
+      <span>
+        <a href="LIEN_PAGE_DE_VENTE" target="_blank">Page de vente</a>
+        &nbsp;·&nbsp;
+        <a href="https://cal.com/caroline-ayello-bgko1r/audit-pub" target="_blank">Réserver un audit</a>
+      </span>
+    </div>
+  </div>
+
+  <!-- ===================== SECTION 07 — CHECKLIST & KPIS [PLACEHOLDER] ===================== -->
+
+  <!-- Slide 21 — Placeholder -->
+  <div class="slide bg-blush">
+    <div class="slide-body" style="position:relative;">
+      <p class="eyebrow">Module</p>
+      <h2 class="section-title" style="font-size: clamp(36px,5.5vw,80px);">Checklist<br><span class="italic-accent">&amp; KPIs</span></h2>
+      <div class="placeholder-content" style="margin-top:24px;">
+        <p>Contenu à venir — Section 07</p>
+      </div>
+      <div class="section-num">07</div>
+    </div>
+    <div class="slide-footer">
+      <span>Systemic Ads — Caroline Ayello</span>
+      <span>
+        <a href="LIEN_PAGE_DE_VENTE" target="_blank">Page de vente</a>
+        &nbsp;·&nbsp;
+        <a href="https://cal.com/caroline-ayello-bgko1r/audit-pub" target="_blank">Réserver un audit</a>
+      </span>
+    </div>
+  </div>
+
+  <!-- ===================== SECTION 08 — ARBITRAGES [PLACEHOLDER] ===================== -->
+
+  <!-- Slide 22 — Placeholder -->
+  <div class="slide bg-rosewood">
+    <div class="slide-body" style="position:relative;">
+      <p class="eyebrow" style="color:var(--neige); opacity:0.7;">Module</p>
+      <h2 class="section-title" style="color:var(--neige); font-size: clamp(36px,5.5vw,80px);">Arbitrages</h2>
+      <div class="placeholder-content" style="border-color:rgba(255,255,255,0.4); margin-top:24px;">
+        <p style="color:rgba(255,255,255,0.7);">Contenu à venir — Section 08</p>
+      </div>
+      <div class="section-num" style="color:rgba(255,255,255,0.08);">08</div>
+    </div>
+    <div class="slide-footer" style="background:rgba(0,0,0,0.15); color:rgba(255,255,255,0.7);">
+      <span>Systemic Ads — Caroline Ayello</span>
+      <span>
+        <a href="LIEN_PAGE_DE_VENTE" target="_blank" style="color:rgba(255,255,255,0.7);">Page de vente</a>
+        &nbsp;·&nbsp;
+        <a href="https://cal.com/caroline-ayello-bgko1r/audit-pub" target="_blank" style="color:rgba(255,255,255,0.7);">Réserver un audit</a>
+      </span>
+    </div>
+  </div>
+
+  <!-- ===================== SLIDE FINAL — CTA ===================== -->
+
+  <!-- Slide 23 — CTA final -->
+  <div class="slide bg-noir">
+    <div class="slide-body">
+      <p class="eyebrow">Merci</p>
+      <h2 class="section-title" style="font-size: clamp(36px,5.5vw,80px);">Ton business<br>mérite mieux que<br><span class="italic-accent">l'épuisement.</span></h2>
+      <p class="subtitle" style="color:rgba(255,255,255,0.6); margin-top:16px;">Si tu veux qu'on travaille ensemble sur ta stratégie pub,<br>réserve un audit stratégique.</p>
+      <a href="https://cal.com/caroline-ayello-bgko1r/audit-pub" class="cta-btn" target="_blank">Réserver mon audit gratuit</a>
+    </div>
+    <div class="slide-footer" style="background:rgba(255,255,255,0.05); color:rgba(255,255,255,0.5);">
+      <span>Systemic Ads — Caroline Ayello</span>
+      <span>
+        <a href="LIEN_PAGE_DE_VENTE" target="_blank" style="color:rgba(255,255,255,0.5);">Page de vente</a>
+        &nbsp;·&nbsp;
+        <a href="https://cal.com/caroline-ayello-bgko1r/audit-pub" target="_blank" style="color:rgba(255,255,255,0.5);">Réserver un audit</a>
+      </span>
+    </div>
+  </div>
+
+</div><!-- end slideshow -->
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  let current = 0;
+  const total = slides.length;
+
+  function updateUI() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    document.getElementById('progress-bar').style.width = ((current + 1) / total * 100) + '%';
+    document.getElementById('slide-counter').textContent = (current + 1) + ' / ' + total;
+    document.getElementById('nav-prev').style.opacity = current === 0 ? '0.3' : '1';
+    document.getElementById('nav-next').style.opacity = current === total - 1 ? '0.3' : '1';
+  }
+
+  function changeSlide(dir) {
+    current = Math.max(0, Math.min(total - 1, current + dir));
+    updateUI();
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); changeSlide(1); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); changeSlide(-1); }
+    if (e.key === 'Home') { e.preventDefault(); current = 0; updateUI(); }
+    if (e.key === 'End') { e.preventDefault(); current = total - 1; updateUI(); }
+  });
+
+  updateUI();
+</script>
+</body>
+</html>
